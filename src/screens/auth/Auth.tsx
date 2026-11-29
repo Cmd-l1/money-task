@@ -396,7 +396,7 @@ export function ChildLogin() {
           </Alert>
         )}
         <Field label="Usuário">
-          <TextInput autoCapitalize="none" autoCorrect="off" autoComplete="username" placeholder="ex.: lucas14" value={u} onChange={(e) => setU(e.target.value)} invalid={!!error} />
+          <TextInput autoCapitalize="none" autoCorrect="off" autoComplete="username" placeholder="ex.: matheus10" value={u} onChange={(e) => setU(e.target.value)} invalid={!!error} />
         </Field>
         <Field label="Senha">
           <PasswordInput autoComplete="current-password" placeholder="Sua senha" value={p} onChange={(e) => setP(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && submit()} />
@@ -404,7 +404,7 @@ export function ChildLogin() {
         <Button disabled={busy} onClick={submit}>{busy ? 'Entrando…' : 'Entrar'}</Button>
         <p className="sep-text muted t-cap">Seu usuário e senha foram criados pelo seu responsável. Esqueceu? Peça a ele para redefinir.</p>
         <Alert variant="promo" icon="info" title="Testando a demonstração?">
-          Use <b>lucas14</b> e senha <b>lucas123</b> (14 anos) ou <b>pedro17</b> e <b>pedro123</b> (17 anos, com educação financeira).
+          Use <b>matheus10</b> e senha <b>matheus123</b> (10 anos) ou <b>mariana16</b> e <b>mariana123</b> (16 anos, com educação financeira).
         </Alert>
         <p className="sep-text muted t-cap">
           É responsável? <a href="#/entrar">Entrar aqui</a>
@@ -496,8 +496,8 @@ export function DemoPicker() {
       <TopBar title="Modo demonstração" onBack={() => navigate('/entrar')} />
       <p className="muted">Escolha como explorar o app. Os dados são fictícios e ficam só neste aparelho.</p>
       <Item icon="user" title="Entrar como responsável" sub="Veja aprovações, tarefas e membros." onClick={() => go('parent')} />
-      <Item icon="gamepad" title="Entrar como membro · 9 anos" sub="Tarefas, loja e conquistas." onClick={() => go('kid', 'c-mari')} />
-      <Item icon="book" title="Entrar como membro · 17 anos" sub="Inclui a trilha de educação financeira." onClick={() => go('kid', 'c-pedro')} />
+      <Item icon="gamepad" title="Entrar como Matheus · 10 anos" sub="Tarefas, loja e conquistas." onClick={() => go('kid', 'c-mari')} />
+      <Item icon="book" title="Entrar como Mariana · 16 anos" sub="Inclui a trilha de educação financeira." onClick={() => go('kid', 'c-pedro')} />
       <Alert variant="promo" icon="star" title="Gostou do money task?">
         <span>Crie sua conta grátis e acompanhe a rotina de verdade com os membros da sua família.</span>
         <span style={{ display: 'block', marginTop: 10 }}>

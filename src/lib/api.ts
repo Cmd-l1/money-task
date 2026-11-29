@@ -31,7 +31,7 @@ interface Extra {
 const isDemoCred = (u: string, p: string) => {
   // contas de teste da demonstração (tela de entrada dos filhos), usadas só se a conta real não existir
   const x = u.trim().toLowerCase();
-  return (x === 'lucas14' && p === 'lucas123') || (x === 'mari9' && p === 'mari1234') || (x === 'pedro17' && p === 'pedro123');
+  return (x === 'lucas14' && p === 'lucas123') || (x === 'matheus10' && p === 'matheus123') || (x === 'mariana16' && p === 'mariana123');
 };
 
 const extras: Extra = {
