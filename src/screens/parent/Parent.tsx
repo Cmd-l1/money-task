@@ -148,13 +148,13 @@ export function AddMember() {
   return (
     <div className="screen pad-bottom-actions">
       <TopBar title="Adicionar membro" />
-      <Field label="Nome do membro" error={err.name}><TextInput placeholder="Ex.: Lucas" value={f.name} onChange={(e) => set('name', e.target.value)} invalid={!!err.name} /></Field>
+      <Field label="Nome do membro" error={err.name}><TextInput placeholder="Ex.: Matheus" value={f.name} onChange={(e) => set('name', e.target.value)} invalid={!!err.name} /></Field>
       <Field label="Idade" error={err.age} hint="De 7 a 18 anos. A idade define o conteúdo do app.">
         <TextInput inputMode="numeric" placeholder="Ex.: 14" value={f.age} onChange={(e) => set('age', e.target.value.replace(/\D/g, '').slice(0, 2))} invalid={!!err.age} />
       </Field>
       <h2 className="t-h mint" style={{ marginTop: 4 }}>Acesso do membro</h2>
       <Field label="Nome de usuário" error={err.username} hint="Sem espaços. É com ele que o membro entra.">
-        <TextInput autoCapitalize="none" autoCorrect="off" placeholder="Ex.: lucas14" value={f.username} onChange={(e) => set('username', e.target.value.toLowerCase().replace(/\s/g, ''))} invalid={!!err.username} />
+        <TextInput autoCapitalize="none" autoCorrect="off" placeholder="Ex.: matheus10" value={f.username} onChange={(e) => set('username', e.target.value.toLowerCase().replace(/\s/g, ''))} invalid={!!err.username} />
       </Field>
       <Field label="Senha" error={err.pass}><PasswordInput placeholder="Mínimo de 6 caracteres" value={f.pass} onChange={(e) => set('pass', e.target.value)} /></Field>
       <Field label="Confirmar senha" error={err.pass2}><PasswordInput placeholder="Repita a senha" value={f.pass2} onChange={(e) => set('pass2', e.target.value)} /></Field>
@@ -602,8 +602,8 @@ export function ParentProfile() {
   return (
     <ParentLayout active="perfil">
       <div className="hero" style={{ paddingTop: 8 }}>
-        <div className="avatar xl ring">{(real && pname ? pname[0] : 'R').toUpperCase()}</div>
-        <h1 className="t-l">{real && pname ? pname : 'Responsável'}</h1>
+        <div className="avatar xl ring">{(pname ? pname[0] : 'R').toUpperCase()}</div>
+        <h1 className="t-l">{pname || 'Responsável'}</h1>
         <span className="muted">{real ? pemail || 'Conta do responsável' : 'Modo demonstração'}</span>
       </div>
       <div className="card menu">

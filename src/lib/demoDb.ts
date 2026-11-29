@@ -60,13 +60,13 @@ function seed(): DemoDB {
   const n = (i: number) => `d${i}`;
   const L = (id: number, childId: string, delta: number, reason: string, daysAgo: number): LedgerEntry => ({ id: n(id), childId, delta, reason, createdAt: now - daysAgo * DAY - 3600000 });
   return {
-    v: 1,
+    v: 2,
     seq: 100,
-    parentName: 'Responsável',
+    parentName: 'Ricardo',
     children: [
       { id: 'c-lucas', name: 'Lucas', age: 14, username: 'lucas14', password: 'lucas123', streak: 3, bestStreak: 3, lastActive: dayKey(now - DAY) },
-      { id: 'c-mari', name: 'Mariana', age: 9, username: 'mari9', password: 'mari1234', streak: 1, bestStreak: 2, lastActive: dayKey(now - DAY) },
-      { id: 'c-pedro', name: 'Pedro', age: 17, username: 'pedro17', password: 'pedro123', streak: 5, bestStreak: 5, lastActive: dayKey(now - DAY) },
+      { id: 'c-mari', name: 'Matheus', age: 10, username: 'matheus10', password: 'matheus123', streak: 1, bestStreak: 2, lastActive: dayKey(now - DAY) },
+      { id: 'c-pedro', name: 'Mariana', age: 16, username: 'mariana16', password: 'mariana123', streak: 5, bestStreak: 5, lastActive: dayKey(now - DAY) },
     ],
     tasks: [
       { id: 't1', title: 'Estudar Matemática', description: 'Resolver a lista de exercícios.', xp: 300, childId: 'c-lucas', repeat: 'weekly', needsPhoto: true, icon: 'book', active: true },
@@ -120,8 +120,12 @@ export function loadDb(): DemoDB {
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
-      cache = JSON.parse(raw) as DemoDB;
-      return cache;
+      const parsed = JSON.parse(raw) as DemoDB;
+      if (parsed.v === 2) {
+        cache = parsed;
+        return cache;
+      }
+      /* dados de uma versão antiga da demonstração (nomes antigos): recomeça com os dados novos */
     }
   } catch {
     /* sem acesso ao armazenamento: segue com dados em memória */
